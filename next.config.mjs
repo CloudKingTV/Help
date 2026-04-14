@@ -1,11 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  experimental: {
-    // Allow the Claude Agent SDK (Node-only) to import at the top level
-    // without Next trying to bundle it for edge.
-    serverComponentsExternalPackages: ["@anthropic-ai/claude-agent-sdk"],
-  },
+  // Prevent Next from trying to bundle the Node-only Claude Agent SDK.
+  serverExternalPackages: ["@anthropic-ai/claude-agent-sdk"],
   async headers() {
     return [
       {

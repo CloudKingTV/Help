@@ -38,7 +38,9 @@ export async function enableWebPush(): Promise<{ ok: true } | { ok: false; reaso
 
   const subscription = await registration.pushManager.subscribe({
     userVisibleOnly: true,
-    applicationServerKey: urlBase64ToUint8Array(publicKey),
+    // Cast: our helper returns Uint8Array<ArrayBufferLike>; PushManager wants
+    // BufferSource (ArrayBuffer-backed) — fine at runtime.
+    applicationServerKey: urlBase64ToUint8Array(publicKey) as unknown as BufferSource,
   });
 
   const res = await fetch("/api/push/subscribe", {
